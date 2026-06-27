@@ -18,4 +18,7 @@ Sandbox_EN = {
 
     Sandbox_TheDirector_HordeSize = "Horde size",
     Sandbox_TheDirector_HordeSize_tooltip = "How many zombies a directed horde spawns.",
+
+    Sandbox_TheDirector_ShowHUD = "On-air HUD",
+    Sandbox_TheDirector_ShowHUD_tooltip = "Show the blinking REC indicator and live ratings figure.",
 }

@@ -56,27 +56,34 @@ The genius of "tension rises while safe" is that it **punishes turtling**, the
 single most boring playstyle, and rewards the dramatic risk-taking that makes
 good clips. The mod's incentives and the virality incentives are the same.
 
-## The Director's voice (the soul — needs your hand)
+## The Director's voice — LOCKED: cold dread, pure antagonist
 
-Production/ratings register. Cold, amused, never cartoonish. Examples:
+Clinical, observational, surveillance-horror. The Director is **not amused and
+does not joke.** It studies you and finds your survival statistically
+unacceptable. No exclamation points. The horror is being watched and farmed for
+content by something that never raises its voice. It never helps you — it only
+escalates. Examples:
 
-- *"Day {days} and {town}'s still standing? The audience is drifting. Let's fix that."*
-- *"{kills} confirmed kills. Reruns don't get renewed. Give them a finale."*
-- *"You've been off-camera too long. Smile — you're live."*
-- *"Test audiences found Act Two 'slow.' I'm sending notes. The notes have teeth."*
-- *"Cut to commercial. When we're back: everything you love, on fire."*
+- *"Subject in {town}. Day {days}. Vitals stable. Unacceptable."*
+- *"Comfort detected. Removing it."*
+- *"Stillness does not test well. Correcting."*
+- *"I am going quiet now. Enjoy it while it still means something."*
+- *"This is the finale. There is no Act after this one."*
 
-Tokens available to lines: `{days}`, `{kills}`, `{town}`.
+Tokens available to lines: `{days}`, `{kills}`, `{town}`. Banks are organized by
+category (boredom / horde / lure / guest / lull / finale / act) in
+`TheDirector_Content.lua`.
 
 ## Scope ladder
 
-- **v0.1 (this skeleton):** Tension engine, directed-horde beat, transmission
-  overlay, sandbox intensity options. SP-first.
-- **v0.2:** Beat variety (not just hordes — power cuts, "guest star" lone tough
-  zombie, fake-safety lulls). Taunt context awareness (low health, night,
-  first death of a friend in MP).
-- **v0.3:** "Season" arc — escalating act structure over in-game weeks, a
-  finale event. A persistent "ratings" stat the Director reacts to.
+- **v0.1 (done):** Tension engine, directed-horde beat, transmission overlay,
+  sandbox intensity options. SP-first.
+- **v0.2 (done — this build):** Beat variety (horde, sound lure, lone "guest"
+  spawn, false lull). The Season arc — three Acts that widen the parameters
+  over in-game weeks, a one-time finale, and a persistent ratings stat in
+  player ModData. On-air REC/ratings HUD.
+- **v0.3 (next):** Context-aware taunts (low health, night, near death). More
+  beat types. Tune pacing against real playtests.
 - **v0.4:** MP support (Director as authoritative server logic), B42 port.
 
 ## Open creative decisions (yours to drive)

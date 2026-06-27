@@ -11,20 +11,30 @@ See **[DESIGN.md](DESIGN.md)** for the full concept and the viral strategy.
 
 ## Status
 
-**v0.1 skeleton — not yet tested in-game.** The Lua is written against the
-B41 API but a few calls (zombie spawning, the "visible zombies" threat read)
-need a verification pass on a real install. They're flagged with `VERIFY`
-comments in the source.
+**v0.2 — not yet tested in-game.** The Lua is written against the B41 API but
+three calls need a verification pass on a real install, all flagged with
+`VERIFY` comments in the source:
+- `addZombiesInOutfit` spawn signature (`TheDirector_Beats.lua`)
+- `addSound` worldsound signature for the lure beat (`TheDirector_Beats.lua`)
+- `getStats():getNumVisibleZombies()` as the threat read (`TheDirector_Core.lua`)
 
 ## What works (by design)
 
 - **Tension engine** — rises while you're safe (no visible zombies, no recent
   kills), drains while you're in danger. Turtling bores the Director.
-- **Beats** — when tension peaks, a transmission taunt fires, then a horde
-  spawns just off-screen and arrives.
-- **Transmission overlay** — cinematic typewriter banner, pure ISUI, no art.
+- **Beat variety** — at peak tension the Director fires one of: a directed
+  **horde**, a sound **lure** (drags nearby zombies to you), a lone **guest**
+  spawned at your back, or a **false lull** (forced quiet, then a guaranteed
+  hard strike). More beats unlock in later Acts.
+- **The Season arc** — survival is a season of TV in three escalating Acts that
+  widen the parameters over in-game weeks, building to a one-time **finale**.
+  A persistent **ratings** stat (player ModData) tracks the content you produce.
+- **Cold-dread voice** — clinical, surveillance-horror taunts; pure antagonist,
+  never helps. Banks organized by category for easy iteration.
+- **Transmission overlay + on-air HUD** — cinematic typewriter banner and a
+  blinking REC/ratings indicator. Pure ISUI, no art.
 - **Sandbox options** — master toggle, four intensity tiers (Mellow →
-  Sweeps Week), taunt/horde toggles, horde size.
+  Sweeps Week), taunt/horde/HUD toggles, horde size.
 
 ## Install (local testing)
 
@@ -45,9 +55,12 @@ TheDirector/
     lua/
       shared/Translate/EN/Sandbox_EN.txt
       client/TheDirector/
-        TheDirector_Content.lua        towns + taunt bank (the writing)
-        TheDirector_Transmission.lua   the on-screen overlay
-        TheDirector_Core.lua           tension engine + beat firing
+        TheDirector_Content.lua        towns, time helpers, taunt banks
+        TheDirector_Transmission.lua   the on-screen transmission overlay
+        TheDirector_Hud.lua            blinking REC / ratings indicator
+        TheDirector_Beats.lua          beat registry (horde/lure/guest/lull/finale)
+        TheDirector_Season.lua         Acts + ratings (persistent ModData)
+        TheDirector_Core.lua           tension engine, beat selection, finale
 DESIGN.md                              concept, strategy, roadmap
 ```
 

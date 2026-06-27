@@ -1,14 +1,28 @@
 --[[ The Director - Content
-     Town geography + the taunt bank (the viral payload lives here).
-     This is the file you iterate on most: the *writing* is the product.
+     Town geography, time helpers, and the taunt banks.
+     VOICE: cold dread. Clinical, observational, surveillance-horror. The
+     Director is not amused and does not joke. It studies you and finds your
+     survival statistically unacceptable. Never exclamation points.
+     This is the viral payload — iterate on the writing relentlessly.
 ]]
 
 TheDirector = TheDirector or {}
 local TD = TheDirector
 
 -- ---------------------------------------------------------------------------
--- Town lookup. Coordinates are approximate B41 cell ranges and SHOULD be
--- refined against the real map. Falls back to "Knox County".
+-- Time helpers (shared by every system).
+-- ---------------------------------------------------------------------------
+function TD.worldMinutes()
+    local gt = GameTime.getInstance()
+    return gt and (gt:getWorldAgeHours() * 60.0) or 0
+end
+
+function TD.currentDay()
+    return math.floor((TD.worldMinutes() / 60.0) / 24.0) + 1
+end
+
+-- ---------------------------------------------------------------------------
+-- Town lookup. Approximate B41 cell ranges — refine against the real map.
 -- ---------------------------------------------------------------------------
 local TOWNS = {
     { name = "Muldraugh",    x1 = 10400, y1 = 8900,  x2 = 11300, y2 = 10600 },
@@ -29,39 +43,74 @@ function TD.townAt(x, y)
 end
 
 -- ---------------------------------------------------------------------------
--- Taunt bank. Tokens: {days} {kills} {town}
--- Keep these tight, cold, and amused. Never cartoonish.
+-- Taunt banks, by category. Tokens: {days} {kills} {town}
 -- ---------------------------------------------------------------------------
 TD.taunts = {
-    "Day {days} and {town}'s still standing? The audience is drifting. Let's fix that.",
-    "{kills} confirmed kills. Reruns don't get renewed. Give them a finale.",
-    "You've been off-camera too long. Smile - you're live.",
-    "Test audiences found this act 'slow.' I'm sending notes. The notes have teeth.",
-    "Cut to commercial. When we're back: everything you love, on fire.",
-    "Quiet doesn't sell, star. {town} needs a second act.",
-    "Numbers are down. I'm greenlighting a crowd scene at your location.",
-    "Day {days}. The network wants drama. I want {town} to remember tonight.",
-    "You think survival is the show? Survival is the pilot. Here's the twist.",
-    "{kills} and counting. The fans love a body count. Don't disappoint them.",
-    "Lovely framing. Now hold still - the extras are on their way.",
-    "We're long overdue for a setback. Try to look surprised.",
+    -- Tension peaked because the player has been too safe.
+    boredom = {
+        "Subject in {town}. Day {days}. Vitals stable. Unacceptable.",
+        "Stillness does not test well. Correcting.",
+        "Comfort detected. Removing it.",
+        "You have been observed. I am adjusting the conditions.",
+        "The metric is flat. I do not tolerate a flat metric.",
+        "Day {days}, and nothing has happened to you. That ends now.",
+        "You mistake a pause for an ending. There are no endings here.",
+        "I have watched you do nothing for too long. Watch this instead.",
+    },
+    -- Intro for the directed-horde beat.
+    horde = {
+        "Extras have been cued. They are walking toward you.",
+        "A crowd has been arranged. Do not thank me.",
+        "{kills} logged. The next figure is already approaching.",
+        "I have populated your perimeter. Perform.",
+        "They have your heading now. Account for them.",
+    },
+    -- Intro for the sound-lure beat (draws nearby zombies).
+    lure = {
+        "I have given them your position. Listen.",
+        "A sound has been placed near you. It will not be the last.",
+        "They were aimless. I gave them a reason. You.",
+        "Something is calling them now. I made certain it carries.",
+    },
+    -- Intro for the lone close-spawn "guest" beat.
+    guest = {
+        "One has been cast specifically for you. It is close.",
+        "Turn around. I introduced someone.",
+        "A single subject, placed at your back. A study in proximity.",
+        "I selected this one by hand. Do not keep it waiting.",
+    },
+    -- The false-lull beat: the Director goes quiet on purpose.
+    lull = {
+        "I am going quiet now. Enjoy it while it still means something.",
+        "The room is still. The stillness is mine to end.",
+        "Rest. I will tell you when rest is over.",
+        "Nothing is coming. That is the most frightening thing I can say.",
+    },
+    -- The act-3 finale.
+    finale = {
+        "This is the finale. There is no Act after this one.",
+        "Every figure I have. {town}. Now. Conclude.",
+        "The season ends with you. The audience is already counting down.",
+        "I have nothing left to hold back, and no reason left to hold it.",
+    },
+    -- Act transitions.
+    act = {
+        "Act Two. The parameters have widened. So has the danger.",
+        "Act Three. I am no longer easing you into anything.",
+        "The format is changing. You were not consulted.",
+    },
 }
 
--- Build the substitution tokens from live player state.
-function TD.buildTokens(player)
+-- Pick a taunt from a category and substitute tokens.
+function TD.pickTaunt(player, category)
+    local bank = TD.taunts[category] or TD.taunts.boredom
+    local line = bank[ZombRand(#bank) + 1]
     local gt = GameTime.getInstance()
     local hours = gt and gt:getWorldAgeHours() or 0
-    return {
+    local tok = {
         days  = tostring(math.floor(hours / 24) + 1),
         kills = tostring(player:getZombieKills()),
         town  = TD.townAt(player:getX(), player:getY()),
     }
-end
-
--- Pick a taunt and substitute tokens.
-function TD.pickTaunt(player)
-    local line = TD.taunts[ZombRand(#TD.taunts) + 1]
-    local tok = TD.buildTokens(player)
-    line = line:gsub("{(%w+)}", function(k) return tok[k] or ("{" .. k .. "}") end)
-    return line
+    return (line:gsub("{(%w+)}", function(k) return tok[k] or ("{" .. k .. "}") end))
 end

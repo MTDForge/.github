@@ -43,3 +43,11 @@ option TheDirector.HordeSize
     page = TheDirector,
     translation = TheDirector_HordeSize,
 }
+
+option TheDirector.ShowHUD
+{
+    type = boolean,
+    default = true,
+    page = TheDirector,
+    translation = TheDirector_ShowHUD,
+}
