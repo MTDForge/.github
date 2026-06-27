@@ -1,0 +1,24 @@
+Sandbox_EN = {
+    Sandbox_TheDirector = "The Director",
+
+    Sandbox_TheDirector_Enabled = "Enable The Director",
+    Sandbox_TheDirector_Enabled_tooltip = "Master switch. Turn off to disable all Director behaviour.",
+
+    Sandbox_TheDirector_Intensity = "Director Intensity",
+    Sandbox_TheDirector_IntensityValue1 = "Mellow (slow burn)",
+    Sandbox_TheDirector_IntensityValue2 = "Standard",
+    Sandbox_TheDirector_IntensityValue3 = "Prime Time",
+    Sandbox_TheDirector_IntensityValue4 = "Sweeps Week (brutal)",
+
+    Sandbox_TheDirector_Taunts = "On-screen transmissions",
+    Sandbox_TheDirector_Taunts_tooltip = "The Director sends you taunting production notes before a beat.",
+
+    Sandbox_TheDirector_Hordes = "Directed hordes",
+    Sandbox_TheDirector_Hordes_tooltip = "The Director spawns and routes hordes at you when tension peaks.",
+
+    Sandbox_TheDirector_HordeSize = "Horde size",
+    Sandbox_TheDirector_HordeSize_tooltip = "How many zombies a directed horde spawns.",
+
+    Sandbox_TheDirector_ShowHUD = "On-air HUD",
+    Sandbox_TheDirector_ShowHUD_tooltip = "Show the blinking REC indicator and live ratings figure.",
+}

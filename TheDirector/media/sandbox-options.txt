@@ -1,0 +1,53 @@
+VERSION = 1,
+
+option TheDirector.Enabled
+{
+    type = boolean,
+    default = true,
+    page = TheDirector,
+    translation = TheDirector_Enabled,
+}
+
+option TheDirector.Intensity
+{
+    type = enum,
+    numValues = 4,
+    default = 2,
+    page = TheDirector,
+    translation = TheDirector_Intensity,
+    valueTranslation = TheDirector_IntensityValue,
+}
+
+option TheDirector.Taunts
+{
+    type = boolean,
+    default = true,
+    page = TheDirector,
+    translation = TheDirector_Taunts,
+}
+
+option TheDirector.Hordes
+{
+    type = boolean,
+    default = true,
+    page = TheDirector,
+    translation = TheDirector_Hordes,
+}
+
+option TheDirector.HordeSize
+{
+    type = integer,
+    min = 1,
+    max = 60,
+    default = 12,
+    page = TheDirector,
+    translation = TheDirector_HordeSize,
+}
+
+option TheDirector.ShowHUD
+{
+    type = boolean,
+    default = true,
+    page = TheDirector,
+    translation = TheDirector_ShowHUD,
+}

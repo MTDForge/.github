@@ -1,0 +1,7 @@
+name=The Director
+id=TheDirector
+description=The apocalypse has a showrunner. The Director watches your save like a producer watches ratings - and when you've been safe too long, it sends a production note, then makes it come true.
+poster=poster.png
+icon=icon.png
+require=
+versionMin=41.78
